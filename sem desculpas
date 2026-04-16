@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sem Desculpas</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    font-size: 30px;
+    color: red;
+}
+
+/* FRASE */
+#frase {
+    color: red;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* CARD */
+.card {
+    background: #111;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 300px;
+    border-radius: 10px;
+}
+
+/* BOTÃO */
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* PROGRESSO */
+.progresso {
+    width: 80%;
+    height: 20px;
+    background: #222;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+#barra {
+    height: 100%;
+    width: 0%;
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 SEM DESCULPAS 🔥</header>
+
+<h2 id="frase"></h2>
+
+<div class="card">
+    <h3 id="dia"></h3>
+    <p id="treino"></p>
+    <button onclick="concluir()">CONCLUIR TREINO</button>
+</div>
+
+<div class="progresso">
+    <div id="barra"></div>
+</div>
+
+<script>
+
+// DIA SALVO
+let diaAtual = localStorage.getItem("dia") || 1;
+diaAtual = parseInt(diaAtual);
+
+// FRASES
+const frases = [
+"Você contra você.",
+"Sem desculpas.",
+"Ninguém vem te salvar.",
+"Levanta e faz.",
+"Disciplina é tudo.",
+"Enquanto você para, alguém continua."
+];
+
+function trocarFrase(){
+    frase.innerText = frases[Math.floor(Math.random()*frases.length)];
+}
+setInterval(trocarFrase,3000);
+trocarFrase();
+
+// TREINO
+function gerarTreino(d){
+    if(d<=10) return "10 flexões / 20 agachamentos";
+    if(d<=30) return "25 flexões / 30 agachamentos";
+    if(d<=60) return "40 flexões / 50 agachamentos";
+    return "100 flexões / 100 agachamentos";
+}
+
+function atualizar(){
+    dia.innerText = "Dia " + diaAtual;
+    treino.innerText = gerarTreino(diaAtual);
+    barra.style.width = (diaAtual/1000)*100 + "%";
+}
+
+// CONCLUIR
+function concluir(){
+    diaAtual++;
+    localStorage.setItem("dia", diaAtual);
+    atualizar();
+}
+
+// INICIAR
+atualizar();
+
+</script>
+
+</body>
+</html>
